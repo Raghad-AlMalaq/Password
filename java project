@@ -1,0 +1,195 @@
+package javaapplication١١;
+
+import java.util.Scanner;
+
+public class JavaApplication١١ {
+
+    public static void main(String[] args) {
+
+        System.out.println("Welcome to our password services project");
+
+        Scanner input = new Scanner(System.in);
+        int choose;
+        double length;
+
+        do {
+
+            System.out.println("To generate passwords, please enter 1.");
+            System.out.println("To  check the strength of your password, please enter 2.");
+            System.out.println("To generate password and check their strength,please enter 3. ");
+            System.out.println("To exit the program,please enter 0.");
+            choose = input.nextInt();
+            // Now we use switch because it helps determine which one of the methods will work.
+            // the key of the switch is what the user enters.
+            switch (choose) {
+                //In case one, call the methods GeneratePasswords and PrintPasswords twice.
+                case 1:
+                    //tell the user to enter the length of password.
+                    System.out.println("Enter the password length");
+                    //make user enter length.
+                    length = input.nextDouble();
+                    //declare method GeneratePasswords and take the length.
+                    String[] passwords =GeneratePasswords(length);
+                    //int[] options = {};
+                    PrintPasswords(passwords);
+                    //PrintPasswords(passwords, options);
+                    break;
+
+                //In case two, call the checkStrength and printStrength methods.
+                case 2:
+                    System.out.println("Enter the password to check strength:");
+
+                    // Direct Summoning Integration
+                    PrintStrength(CheckStrength(input.next())); // Direct Summoning Integration
+
+                    int score = 0;
+                    PrintStrength(score);
+
+                    break;
+
+                //In case three, call all the methods.
+                case 3:
+                    length = input.nextDouble();
+                    String[] password = GeneratePasswords(length);
+                    int[] scores = new int[password.length];
+                    for (int i = 0; i < password.length; i++) {
+                        scores[i] = CheckStrength(password[i]);
+                    }
+                    PrintPasswords(password, scores);
+                    break;
+                //This case is used when the user enters zero to indicate that they are done with the password.
+                case 0:
+                    System.out.println("Message: Program ended");
+                    break;
+                default:
+                    System.out.println("Error:Invalid entry");
+
+            }
+        } while (choose != 0);
+
+    }
+
+    //This method is used to generate the passwords.
+    public static String[] GeneratePasswords(double len) {
+         Scanner input = new Scanner (System.in);
+       int randomIndex = 0;
+        //Now we need to enter the possible characters, numbers, and symbols to generate a password.
+        String generate = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$&^*?=-|";
+        //This while loop checks if the length is double or not.
+        String passwords="";
+        while (len % 1 != 0) {
+            //becasue the condition checks if it's a double, it  will prompt for another number of length.
+            System.out.println("Length should be a positive integer");
+            len = input.nextDouble();
+        }
+        //declare and initialise 'randomLength' and this word is an abbreviation 'random sentence length'. 
+        //this for loop checks the number of characters entered by the user.
+        for (int i = 0; i < len; i++) {
+            //now we deaclare and initialise 'randomIndex' ,this word is randomly picked from the array above. 
+            randomIndex = (int) (Math.random() * generate.length());
+            //this word 'randomLength'combines all the characters randomly selected from the array.
+            passwords+=generate.charAt(randomIndex);
+
+        }
+        //Declare and initialize ‘word’ to store ‘ramLen’ in the right data type.
+       
+        //Return ‘word’ to the main method.
+        return new String[]{passwords};
+
+    }
+
+    public static void PrintPasswords(String[] passwords) {
+        final int options = 3;
+        //We start from number 1 to number the passwords
+        //We use a for-each loop to iterate over each password in the array
+        //for (int i = 0; i < passwords.length; i++) {
+        System.out.println("here are few options: ");
+            for(String password:passwords )
+          for (int i = 0; i < options; i++)
+ 
+            System.out.println(password);
+
+        }
+
+
+    }
+
+    public static void PrintPasswords(String[] passwords, int[] scores) {
+        //We use a regular for loop because we have two arrays that we need to walk through at the same time
+        for (int i = 0; i < passwords.length; i++) {
+            System.out.println(passwords[i]);
+
+            //We print the number and password
+            System.out.println("Password " + (i + 1) + ": " + passwords[i]);
+
+            //We print the score (strength degree)
+            System.out.println("Score: " + scores[i]);
+
+            //We call the printStrength method to print the appropriate message based on the score
+            PrintStrength(scores[i]);
+
+            //We print a separator line to make the form neat
+            System.out.println();
+        }
+    }
+
+    public static int CheckStrength(String passwords) {
+        //Declare sum to store password strength
+        int sum = 0;
+        //The matches() method in Java checks if a string fully matches a regular expression (Regex) pattern. It returns:
+        //true: if the string matches the pattern.
+        //false: if it doesn’t.
+        //Check if the password contains any characters from 1 to 9
+        if (passwords.matches(".[1-9].")) {
+
+            //Condition met is incremented by 1
+            sum += 1;
+        }
+        //Check if the password contains any characters from a to z
+        if (passwords.matches(".[a-z].")) {
+            // Condition met is incremented by 1
+            sum += 1;
+        }
+        // Check if the password contains any characters from A to Z
+        if (passwords.matches(".[A-Z].")) {
+            // Condition met is incremented by 1
+            sum += 1;
+
+        }
+        //Check if the password contains any containing a symbol 
+        if (passwords.matches(".[&^#$!@%()].*")) {
+//Check if the password contains any containing a symbol .
+            sum += 1;
+
+        }
+
+        //Check if the password length is greater than or equal to 8 characters
+        if (passwords.length() >= 8) {
+            // Condition met is incremented by 1
+            sum += 1;
+        }
+        //Returns the final value of Sum
+        return sum;
+    }
+    // This method prints a message describing the password's strength based on the score provided
+
+    public static void PrintStrength(int score) {
+        // If the score is 5, it means the password is very strong
+        if (score == 5) {
+            System.out.println("This is a very good password!");
+// If the score is 4, the password is good but can be improved
+        } else if (score == 4) {
+            System.out.println("This is a good password, but you can still do better.");
+            // If the score is 3, the password is medium strength
+        } else if (score == 3) {
+            System.out.println("This is a medium password, try making it better.");
+// If the score is 1 or 2, the password is considered weak
+        } else if (score == 1 || score == 2) {
+            System.out.println("This is a weak password, you should find a new one!");
+// If the score is not between 1 and 5, print an invalid score message
+        } else {
+            System.out.println("Invalid score. Score should be between 1 and 5.");
+        }
+    }
+
+}
